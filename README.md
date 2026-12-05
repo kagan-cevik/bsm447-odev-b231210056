@@ -10,8 +10,14 @@ Bu depo, BSM447 Mobil Uygulama Geliştirme dersi kapsamında React Native ve Exp
  **Ek Kural**  9. Paylaş (Detay ekranından kaydın adını ve kısa özetini paylaşma) 
  **Kalıcı Veri Yöntemi** AsyncStorage (`@react-native-async-storage/async-storage`) 
 
+## Proje Planı ve Mimari
+1. **Navigasyon:** React Navigation (Bottom Tab: Liste & Kaydedilenler, Stack: Detay)
+2. **Liste Ekranı:** HP-API'den canlı veri çekme (`fetch` + `useEffect`), `FlatList` (`id` anahtarlı), büyük/küçük harfe duyarsız arama, görseli olmayan çalışanlar için baş harf avatarı ve binaya (`house`) göre kart renklendirmesi.
+3. **Detay Ekranı:** `route.params` ile aktarılan çalışanın `actor`, `species`, `dateOfBirth`, `patronus` ve tek satırda biçimlendirilmiş `wand` bilgileri (boş alanlar gizli), Kaydet/Çıkar ve Paylaş düğmeleri.
+4. **Kaydedilenler Ekranı:** `AsyncStorage` ile saklanan çalışanların listelenmesi ve uygulama yeniden başlatıldığında korunması.
 
 ## Uygulama Mimarisi ve Planlanan Özellikler
+
 
 Uygulama **React Navigation** (Bottom Tab Navigator + Stack Navigator) kullanılarak üç temel ekrandan oluşacak şekilde tasarlanacaktır:
 
