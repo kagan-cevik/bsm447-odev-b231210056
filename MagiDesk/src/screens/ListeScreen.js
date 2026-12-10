@@ -1,28 +1,50 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, ActivityIndicator, TouchableOpacity, Button } from 'react-native';
+import {View, Text, FlatList, ActivityIndicator, TouchableOpacity, 
+  Button, TextInput, Image, StyleSheet,} 
+from 'react-native';
+import { colorFor, initials } from '../helpers';
 
 const URL = 'https://hp-api.onrender.com/api/characters/staff';
 
 export default function ListeScreen({ navigation }) {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [data, setData] = useState([]); // API'den gelen tüm personel
+  const [loading, setLoading] = useState(true); // veri geliyor mu?
+  const [error, setError] = useState(null); // hata mesajı
+  const [query, setQuery] = useState(''); // arama kutusundaki yazı
 
+
+  //API'den veri çeken yer
   const load = async () => {
-    setLoading(true); setError(null);
+    //Tekrar Deneye basınca ekranı sıfırlayıp yeniden denemek için 'True' ve 'Null' değerleri ile başlatılıyor.
+    setLoading(true);
+    setError(null);
     try {
-      const res = await fetch(URL);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      setData(await res.json());
-    } catch (e) {
+      const res = await fetch(URL); //await cevap gelene kadar, bekler fetch API'ye istek atar.
+      if (!res.ok) throw new Error('HTTP ' + res.status); //res.ok sunucudan dönen cevap (404, 500 gibi bir şeyse hata atar)
+      setData(await res.json()); //gelen metni JavaScript dizisine çevirir, setData ile hafızaya yazılır.
+    } 
+    //internet bağlantısında bir problem varsa veya hata oluştuysa error mesajı ayarlar
+    catch (e) {
       setError('Veri alinamadi. Baglantinizi kontrol edin.');
-    } finally {
+    } 
+    //bir sonuç dönünce loading kapatılır.
+    finally {
       setLoading(false);
     }
   };
+  
+  //sadece bir kez çalışacak '[]' burası boş olmazsa sürekli istek atar
+  useEffect(() => { load(); }, []); 
 
-  useEffect(() => { load(); }, []);
+  //koşulu sağlayanları yeni bir listeye alır
+  const filtered = data.filter((x) =>
+    //asıl liste aranan yazıyı iceriyor mu? -includes-
+    //iki tarafta da toLowerCase isimleri küçük harfe ceviriyor yani buyuk de yazsa kucuk de yazsa sonuc aynı olacak
+    x.name.toLowerCase().includes(query.toLowerCase())
+  );
 
+  //yükleniyorsa dönen gösterge gösterip orada biter. Hata varsa mesaj ve düğme gösterip biter. 
+  //İkisi de değilse asıl liste çizilir.
   if (loading) return <ActivityIndicator style={{ flex: 1 }} size="large" />;
   if (error) return (
     <View style={{ flex: 1, justifyContent: 'center', padding: 20 }}>
@@ -32,14 +54,47 @@ export default function ListeScreen({ navigation }) {
   );
 
   return (
-    <FlatList
-      data={data}
-      keyExtractor={(item) => item.id}
-      renderItem={({ item }) => (
-        <TouchableOpacity onPress={() => navigation.navigate('Detay', { item })}>
-          <Text style={{ padding: 16 }}>{item.name}</Text>
-        </TouchableOpacity>
-      )}
-    />
+    <View style={{ flex: 1 }}>
+      <TextInput
+        style={styles.search}
+        placeholder="Ara..."
+        value={query}
+        onChangeText={setQuery}
+      />
+      <FlatList
+        data={filtered}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={[styles.card, { backgroundColor: colorFor(item.house) }]}
+            onPress={() => navigation.navigate('Detay', { item })}
+          >
+            {item.image ? (
+              <Image source={{ uri: item.image }} style={styles.avatar} />
+            ) : (
+              <View style={[styles.avatar, styles.initialsBox]}>
+                <Text style={styles.initialsText}>{initials(item.name)}</Text>
+              </View>
+            )}
+            <Text style={styles.name}>{item.name}</Text>
+          </TouchableOpacity>
+        )}
+      />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  search: {
+    margin: 12, padding: 10, borderWidth: 1,
+    borderColor: '#ccc', borderRadius: 8, backgroundColor: '#fff',
+  },
+  card: {
+    flexDirection: 'row', alignItems: 'center',
+    marginHorizontal: 12, marginBottom: 8, padding: 10, borderRadius: 10,
+  },
+  avatar: { width: 48, height: 48, borderRadius: 24, marginRight: 12 },
+  initialsBox: { backgroundColor: '#888', justifyContent: 'center', alignItems: 'center' },
+  initialsText: { color: '#fff', fontWeight: 'bold' },
+  name: { fontSize: 16, flexShrink: 1 },
+});
