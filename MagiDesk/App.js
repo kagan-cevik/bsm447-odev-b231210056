@@ -11,8 +11,20 @@ const Stack = createNativeStackNavigator();
 function Tabs() {
   return (
     <Tab.Navigator>
-      <Tab.Screen name="Liste" component={ListeScreen} />
-      <Tab.Screen name="Kaydedilenler" component={KaydedilenlerScreen} />
+      <Tab.Screen name="Liste" 
+      component={ListeScreen}
+      options={({ route }) => ({
+    headerStyle: { backgroundColor: '#cdcdcd' },
+    headerTintColor: '#100202',
+  })}
+       />
+      <Tab.Screen name="Kaydedilenler" 
+      component={KaydedilenlerScreen}
+      options={({ route }) => ({
+    headerStyle: { backgroundColor: '#cdcdcd' },
+    headerTintColor: '#100202',
+  })}
+      />
     </Tab.Navigator>
   );
 }
@@ -21,8 +33,15 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen name="Sekmeler" component={Tabs} options={{ headerShown: false }} />
-        <Stack.Screen name="Detay" component={DetayScreen} />
+        <Stack.Screen name="Sekmeler" component={Tabs} options={{ headerShown: false }}/>
+        
+        <Stack.Screen name="Detay" 
+        component={DetayScreen}
+         options={({ route }) => ({
+    title: route.params.item.name,
+    headerStyle: { backgroundColor: '#cdcdcd' },
+    headerTintColor: '#100202',
+  })} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -54,6 +54,7 @@ export default function ListeScreen({ navigation }) {
   );
 
   return (
+    //kutuya her yazım oldugunda query guncelleni filtered yeniden hesaplanır liste anında değişir
     <View style={{ flex: 1 }}>
       <TextInput
         style={styles.search}
@@ -62,14 +63,19 @@ export default function ListeScreen({ navigation }) {
         onChangeText={setQuery}
       />
       <FlatList
-        data={filtered}
-        keyExtractor={(item) => item.id}
+        data={filtered} //gösterilecek liste
+        keyExtractor={(item) => item.id} //her satıra benzersiz anahtar verir (id) React hangi satırın değiştiğini bununla anlar
+        //her kayıt için nasıl bir satır çizileceğini söyler
         renderItem={({ item }) => (
-          <TouchableOpacity
+          //dokunulabilir alan
+          <TouchableOpacity 
+            //iki stili birleştirir (sabit kart stili ve 'house' bilgisine göre değişen kart rengi)
             style={[styles.card, { backgroundColor: colorFor(item.house) }]}
+            //detay ekranını açar ve seçilen kaydı parametre olarak gönderir detay ekranı bunu route.params.item ile alır
             onPress={() => navigation.navigate('Detay', { item })}
-          >
-            {item.image ? (
+          > 
+            {// görsel adresi varsa fotoğraf yoksa baş harflerini yaz
+            item.image ? (
               <Image source={{ uri: item.image }} style={styles.avatar} />
             ) : (
               <View style={[styles.avatar, styles.initialsBox]}>
@@ -93,7 +99,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center',
     marginHorizontal: 12, marginBottom: 8, padding: 10, borderRadius: 10,
   },
-  avatar: { width: 48, height: 48, borderRadius: 24, marginRight: 12 },
+  avatar: { width: 55.2, height: 75.86, borderRadius: 31, marginRight: 12 },
   initialsBox: { backgroundColor: '#888', justifyContent: 'center', alignItems: 'center' },
   initialsText: { color: '#fff', fontWeight: 'bold' },
   name: { fontSize: 16, flexShrink: 1 },

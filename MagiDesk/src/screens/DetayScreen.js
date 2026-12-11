@@ -1,9 +1,60 @@
-import { View, Text } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
+import { colorFor, initials, formatWand } from '../helpers';
 
-export default function DetayScreen() {
+export default function DetayScreen({ route }) {
+  //liste ekranında navigation.navigate('Detay', { item }) demiştik gönderilen kayıt burada route.params.item olarak gelir
+  const { item } = route.params;
+
+  //gösterilecek bilgileri [etiket, değer] çiftleri olarak bir diziye koyuyoruz
+  //sonra filter değeri boş olanları atıyor
+  const rows = [
+    ['Oyuncu', item.actor],
+    ['Tür', item.species],
+    ['Doğum tarihi', item.dateOfBirth],
+    ['Patronus', item.patronus],
+    ['Asa', formatWand(item.wand)],
+  ];
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Detay</Text>
-    </View>
+    <ScrollView
+      //sayfanın arka planı listedeki gibi binaya göre renkleniyor
+      style={{ backgroundColor: colorFor(item.house) }}
+      contentContainerStyle={styles.container}
+    >
+      {item.image ? (
+        //fotoğraf varsa fotoğraf, yoksa baş harf dairesi
+        <Image source={{ uri: item.image }} style={styles.photo} />
+      ) : (
+        <View style={[styles.photo, styles.initialsBox]}>
+          <Text style={styles.initialsText}>{initials(item.name)}</Text>
+        </View>
+      )}
+
+      <Text style={styles.name}>{item.name}</Text>
+
+      <View style={styles.card}>
+        {rows.map(([label, value]) => (
+          <View key={label} style={styles.row}>
+            <Text style={styles.label}>{label}</Text>
+            <Text style={styles.value}>{value}</Text>
+          </View>
+        ))}
+      </View>
+    </ScrollView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: { padding: 20, alignItems: 'center' },
+  photo: { width: 140, height: 190, borderRadius: 60, marginBottom: 12,},
+  initialsBox: { backgroundColor: '#888', justifyContent: 'center', alignItems: 'center', },
+  initialsText: { color: '#ffffff', fontSize: 48, fontWeight: 'bold' },
+  name: { fontSize: 24, fontWeight: 'bold', marginBottom: 16, textAlign: 'center' },
+  //'stretch' ögeyi kendi maks genisliğine atar
+  card: { alignSelf: 'stretch', backgroundColor: '#cdcdcd', borderRadius: 12, padding: 12 },
+  row: {
+    flexDirection: 'row', justifyContent: 'space-between',
+    paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#100202',
+  },
+  label: { fontWeight: '600', marginRight: 12 },
+  value: { flexShrink: 1, textAlign: 'right' },
+});
