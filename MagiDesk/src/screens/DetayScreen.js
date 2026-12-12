@@ -1,9 +1,13 @@
-import { View, Text, Image, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, Button, StyleSheet } from 'react-native';
 import { colorFor, initials, formatWand } from '../helpers';
+import { useSaved } from '../SavedContext';
 
 export default function DetayScreen({ route }) {
   //liste ekranında navigation.navigate('Detay', { item }) demiştik gönderilen kayıt burada route.params.item olarak gelir
   const { item } = route.params;
+
+  //ortak kutudan kayıt kontrolü ve ekle/çıkar fonksiyonlarını alıyoruz
+  const { isSaved, toggle } = useSaved();
 
   //gösterilecek bilgileri [etiket, değer] çiftleri olarak bir diziye koyuyoruz
   //sonra filter değeri boş olanları atıyor
@@ -14,6 +18,7 @@ export default function DetayScreen({ route }) {
     ['Patronus', item.patronus],
     ['Asa', formatWand(item.wand)],
   ];
+
   return (
     <ScrollView
       //sayfanın arka planı listedeki gibi binaya göre renkleniyor
@@ -39,6 +44,16 @@ export default function DetayScreen({ route }) {
           </View>
         ))}
       </View>
+
+      <View style={styles.buttonBox}>
+        <Button
+          //kayıtlıysa yazı "Kaydedilenlerden çıkar", değilse "Kaydet"
+          title={isSaved(item.id) ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
+          color = '#000000'
+          //25104aca "paylaş butonu rrengi olacak"
+          onPress={() => toggle(item)}
+        />
+      </View>
     </ScrollView>
   );
 }
@@ -57,4 +72,5 @@ const styles = StyleSheet.create({
   },
   label: { fontWeight: '600', marginRight: 12 },
   value: { flexShrink: 1, textAlign: 'right' },
+  buttonBox: { alignSelf: 'stretch', marginTop: 16},
 });
