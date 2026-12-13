@@ -1,4 +1,4 @@
-import { View, Text, Image, ScrollView, Button, StyleSheet } from 'react-native';
+import { View, Text, Image, ScrollView, Button, Share, StyleSheet } from 'react-native';
 import { colorFor, initials, formatWand } from '../helpers';
 import { useSaved } from '../SavedContext';
 
@@ -10,14 +10,33 @@ export default function DetayScreen({ route }) {
   const { isSaved, toggle } = useSaved();
 
   //gösterilecek bilgileri [etiket, değer] çiftleri olarak bir diziye koyuyoruz
-  //sonra filter değeri boş olanları atıyor
   const rows = [
     ['Oyuncu', item.actor],
     ['Tür', item.species],
     ['Doğum tarihi', item.dateOfBirth],
     ['Patronus', item.patronus],
     ['Asa', formatWand(item.wand)],
-  ];
+  ].filter(([, value]) => value);
+
+  //paylaşılacak kısa özeti hazırlar, boş alanlar özete girmez
+  const paylas = async () => {
+    const ozet = [
+      `${item.name} - Hogwarts personeli`,
+      item.actor && `Oyuncu: ${item.actor}`,
+      item.house && `Bina: ${item.house}`,
+      item.patronus && `Patronus: ${item.patronus}`,
+      formatWand(item.wand) && `Asa: ${formatWand(item.wand)}`,
+    ]
+      .filter(Boolean) //boş olanları atar
+      .join('\n'); //satırları alt alta birleştirir
+
+    try {
+      //telefonun kendi paylaşım menüsünü açar
+      await Share.share({ message: ozet });
+    } catch (e) {
+      //paylaşım açılamazsa uygulama çökmesin
+    }
+  };
 
   return (
     <ScrollView
@@ -49,10 +68,13 @@ export default function DetayScreen({ route }) {
         <Button
           //kayıtlıysa yazı "Kaydedilenlerden çıkar", değilse "Kaydet"
           title={isSaved(item.id) ? 'Kaydedilenlerden çıkar' : 'Kaydet'}
-          color = '#000000'
-          //25104aca "paylaş butonu rrengi olacak"
+          color="#000000"
           onPress={() => toggle(item)}
         />
+      </View>
+
+      <View style={styles.buttonBox}>
+        <Button title="Paylaş" color="#25104a" onPress={paylas} />
       </View>
     </ScrollView>
   );
@@ -60,8 +82,8 @@ export default function DetayScreen({ route }) {
 
 const styles = StyleSheet.create({
   container: { padding: 20, alignItems: 'center' },
-  photo: { width: 140, height: 190, borderRadius: 60, marginBottom: 12,},
-  initialsBox: { backgroundColor: '#888', justifyContent: 'center', alignItems: 'center', },
+  photo: { width: 140, height: 190, borderRadius: 60, marginBottom: 12 },
+  initialsBox: { backgroundColor: '#888', justifyContent: 'center', alignItems: 'center' },
   initialsText: { color: '#ffffff', fontSize: 48, fontWeight: 'bold' },
   name: { fontSize: 24, fontWeight: 'bold', marginBottom: 16, textAlign: 'center' },
   //'stretch' ögeyi kendi maks genisliğine atar
@@ -72,5 +94,5 @@ const styles = StyleSheet.create({
   },
   label: { fontWeight: '600', marginRight: 12 },
   value: { flexShrink: 1, textAlign: 'right' },
-  buttonBox: { alignSelf: 'stretch', marginTop: 16},
+  buttonBox: { alignSelf: 'stretch', marginTop: 16 },
 });
