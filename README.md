@@ -1,46 +1,49 @@
-# BSM447 Mobil Uygulama Geliştirme - Dönem Ödevi
+# BSM447 Mobil Uygulama Geliştirme · Dönem Ödevi
 
-Bu depo, BSM447 Mobil Uygulama Geliştirme dersi kapsamında React Native ve Expo kullanılarak geliştirilecek Büyücülük Okulu (Okul Çalışanları) mobil uygulamasını içerir.
+React Native ve Expo ile geliştirilmiş, Hogwarts personelini listeleyen mobil uygulama.
 
-## Proje Bilgileri
+## Ödev Bilgileri
 
- **Öğrenci No**  B231210056 
- **Konu ve Varyant**  K25 - Büyücülük Okulu / d. Okul çalışanları 
- **Kullanılan API**  `https://hp-api.onrender.com/api/characters/staff` 
- **Ek Kural**  9. Paylaş (Detay ekranından kaydın adını ve kısa özetini paylaşma) 
- **Kalıcı Veri Yöntemi** AsyncStorage (`@react-native-async-storage/async-storage`) 
+| Alan | Değer |
+|---|---|
+| Öğrenci No | B231210056 |
+| Konu ve Varyant | K25 Büyücülük Okulu · d) Okul çalışanları |
+| API | https://hp-api.onrender.com/api/characters/staff |
+| Ek Kural | 9 · Paylaş |
+| Kalıcı Veri Yöntemi | AsyncStorage (`@react-native-async-storage/async-storage`) |
+| Uygulama Adı | MagiDesk |
 
-## Proje Planı ve Mimari
-1. **Navigasyon:** React Navigation (Bottom Tab: Liste & Kaydedilenler, Stack: Detay)
-2. **Liste Ekranı:** HP-API'den canlı veri çekme (`fetch` + `useEffect`), `FlatList` (`id` anahtarlı), büyük/küçük harfe duyarsız arama, görseli olmayan çalışanlar için baş harf avatarı ve binaya (`house`) göre kart renklendirmesi.
-3. **Detay Ekranı:** `route.params` ile aktarılan çalışanın `actor`, `species`, `dateOfBirth`, `patronus` ve tek satırda biçimlendirilmiş `wand` bilgileri (boş alanlar gizli), Kaydet/Çıkar ve Paylaş düğmeleri.
-4. **Kaydedilenler Ekranı:** `AsyncStorage` ile saklanan çalışanların listelenmesi ve uygulama yeniden başlatıldığında korunması.
+## Ekranlar
 
-## Uygulama Mimarisi ve Planlanan Özellikler
+1. **Liste:** Personel API'den `fetch` + `useEffect` ile çekilir ve `FlatList` ile listelenir (`keyExtractor`: `id`). Üstteki arama kutusu büyük/küçük harfe duyarsız süzer. Kartlar binaya göre renklenir, görseli olmayanlarda baş harf avatarı gösterilir. Veri gelirken yükleniyor göstergesi, hata durumunda "Tekrar dene" düğmesi çıkar.
+2. **Detay:** Kayıt `route.params` ile alınır. Oyuncu, tür, doğum tarihi, patronus ve asa (tek satırda) gösterilir, boş alanlar gizlenir. **Kaydet / Kaydedilenlerden çıkar** ve **Paylaş** düğmeleri bu ekrandadır.
+3. **Kaydedilenler:** Kaydedilen personel burada listelenir, dokununca Detay açılır. Kayıtlar AsyncStorage'da saklanır, uygulama kapatılıp açılınca yerinde durur.
 
+Düzen: Liste ve Kaydedilenler alt sekmelerde (Bottom Tab Navigator), Detay Stack Navigator ile üstlerinde açılır.
 
-Uygulama **React Navigation** (Bottom Tab Navigator + Stack Navigator) kullanılarak üç temel ekrandan oluşacak şekilde tasarlanacaktır:
+## Ek Kural 9 · Paylaş
 
-1. **Liste Ekranı (Alt Sekme):**
-   - `fetch` ve `useEffect` ile HP-API üzerinden okul çalışanlarının canlı olarak çekilmesi.
-   - `FlatList` (`keyExtractor` olarak `id`) ile çalışanların listelenmesi (`name`, `image`, `house`).
-   - Üst bölümde büyük/küçük harfe duyarsız anlık arama (`TextInput`).
-   - Görseli bulunmayan çalışanlar için adın baş harflerinden oluşan avatar gösterimi.
-   - Çalışanın binasına (`house`) göre özel kart renklendirmesi.
+Detaydaki "Paylaş" düğmesi, kişinin adını ve kısa bir özetini (oyuncu, bina, patronus, asa) telefonun paylaşım menüsüyle paylaşır (`Share.share`). API'de kayıtlar için bağlantı bulunmadığı için ad ve kısa özet paylaşılır.
 
-2. **Detay Ekranı (Stack):**
-   - Seçilen çalışanın verisinin `route.params` üzerinden aktarılması.
-   - `actor`, `species`, `dateOfBirth`, `patronus` ve `wand` bilgilerinin gösterilmesi (boş gelen alanların gizlenmesi).
-   - Asa (`wand`) bilgisinin ağaç, öz ve uzunluk alanları birleştirilerek tek satırda biçimlendirilmesi.
-   - **Kaydet / Kaydedilenlerden Çıkar** düğmesi.
-   - **Paylaş Düğmesi (Ek Kural 9):** Çalışanın adı ve kısa özetinin sistem paylaşım menüsüyle paylaşılması.
+## Ekran Görüntüleri
 
-3. **Kaydedilenler Ekranı (Alt Sekme):**
-   - `AsyncStorage` ile saklanan çalışanların listelenmesi.
-   - Uygulama tamamen kapatılıp açıldığında kayıtların korunması.
+| Liste | Detay | Kaydedilenler |
+|---|---|---|
+| ![Liste](screenshots/liste.png) | ![Detay](screenshots/detay.png) | ![Kaydedilenler](screenshots/kaydedilenler.png) |
 
-## Teslim Çıktıları *(Geliştirme Tamamlandığında Güncellenecektir)*
+## Bağlantılar
 
-- **Ekran Görüntüleri:** *(Liste, Detay ve Kaydedilenler ekranlarından 3 görsel eklenecek)*
-- **APK Bağlantısı:** *(Android APK linki eklenecek)*
-- **Video Bağlantısı:** *(Üç ekranı gösteren en fazla 1 dakikalık ekran kaydı linki eklenecek)*
+- **APK:** https://expo.dev/accounts/topti/projects/MagiDesk/builds/709f333b-63e7-43ec-b058-2f69d255638e
+- **Ekran kaydı (en fazla 1 dk):** https://drive.google.com/file/d/1JEBdq9A4hFhJ0ivFGtAEsAxqUYmx-TME/view?usp=sharing
+
+## Notlar
+
+API ücretsiz bir sunucuda çalıştığı için uzun süre kullanılmadıysa ilk yükleme 30 saniyeyi bulabilir;
+
+## Çalıştırma
+
+```bash
+cd MagiDesk
+npm install
+npx expo start
+```
