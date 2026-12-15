@@ -34,7 +34,7 @@ Detaydaki "Paylaş" düğmesi, kişinin adını ve kısa bir özetini (oyuncu, b
 ## Bağlantılar
 
 - **APK:** https://expo.dev/accounts/topti/projects/MagiDesk/builds/709f333b-63e7-43ec-b058-2f69d255638e
-- **Ekran kaydı (en fazla 1 dk):** https://drive.google.com/file/d/1JEBdq9A4hFhJ0ivFGtAEsAxqUYmx-TME/view?usp=sharing
+- **Ekran kaydı :** https://drive.google.com/file/d/1T8NX8FFky-PmdtNbRbSkmdc4E3xE2SoE/view?usp=sharing
 
 ## Notlar
 
