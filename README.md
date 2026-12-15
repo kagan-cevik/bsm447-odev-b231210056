@@ -6,7 +6,9 @@ React Native ve Expo ile geliştirilmiş, Hogwarts personelini listeleyen mobil 
 
 | Alan | Değer |
 |---|---|
+| Ad Soyad | Kagan Turgut Cevik |
 | Öğrenci No | B231210056 |
+| Github | https://github.com/kagan-cevik/bsm447-odev-b231210056 |
 | Konu ve Varyant | K25 Büyücülük Okulu · d) Okul çalışanları |
 | API | https://hp-api.onrender.com/api/characters/staff |
 | Ek Kural | 9 · Paylaş |
